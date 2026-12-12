@@ -1,0 +1,17 @@
+[package]
+name = "dz-lecture-notes"
+version = "0.1.0"
+entrypoint = "src/lib.typ"
+authors = ["Dzming Li <i@dzming.li>"]
+license = "MIT-0"
+description = "A print template for Chinese and English lecture notes."
+repository = "https://github.com/DzmingLi/dz-lecture-notes"
+categories = ["book"]
+disciplines = ["computer-science", "mathematics"]
+compiler = "0.13.1"
+exclude = ["doc", "scripts", ".typstignore", "Justfile"]
+
+[template]
+path = "template"
+entrypoint = "main.typ"
+thumbnail = "thumbnail.png"
