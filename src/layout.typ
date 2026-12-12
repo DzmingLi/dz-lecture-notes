@@ -1,10 +1,10 @@
 #import "constants.typ": FONTS, LEADING
 
 /// A local table of contents for the sections between two chapter headings.
-#let chapter-contents(chapter) = context {
+#let chapter-contents(chapter, chapters, sections) = context {
   let start = chapter.location()
-  let next = query(heading.where(level: 1).after(start, inclusive: false)).first(default: none)
-  let sections = heading.where(level: 2, outlined: true).after(start)
+  let next = query(chapters.after(start, inclusive: false)).first(default: none)
+  let sections = sections.after(start)
   if next != none {
     sections = sections.before(next.location())
   }
@@ -20,7 +20,7 @@
 }
 
 /// Section heading style
-#let heading-style(body, chapter-outline: false) = {
+#let heading-style(chapters, sections, chapter-outline, body) = {
   // Match the hierarchy of 11 pt lecture notes, with upright numbering.
   let heading-func = (size, above, below, it) => {
     set text(size: size)
@@ -64,7 +64,7 @@
         },
     )
     if chapter-outline {
-      chapter-contents(it)
+      chapter-contents(it, chapters, sections)
     }
     v(LEADING * 4, weak: true)
   }
@@ -91,7 +91,7 @@
   body
 }
 
-#let _header = context {
+#let _header(chapters) = context {
   let location = here()
   let physical-page = location.page()
   let cover = query(<__dz_notes_cover>).first(default: none)
@@ -99,7 +99,6 @@
     return
   }
 
-  let chapters = selector(heading.where(level: 1))
   let upcoming = query(chapters.after(location)).first(default: none)
   let chapter = if upcoming != none and upcoming.location().page() == physical-page {
     upcoming
@@ -120,10 +119,10 @@
   ))
 }
 
-#let page-style(body) = {
+#let page-style(chapters, body) = {
   set page(
     margin: (bottom: 7%),
-    header: _header,
+    header: _header(chapters),
     header-ascent: 22pt,
     footer: none,
   )
