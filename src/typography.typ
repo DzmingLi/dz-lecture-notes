@@ -12,11 +12,7 @@
     leading: 2.6pt,
   )
 
-  // Lists
-  let list-indent = 1.4em
-  set terms(hanging-indent: list-indent)
-  set enum(indent: list-indent / 2, numbering: "1.")
-  set list(indent: list-indent)
+  set terms(hanging-indent: 0pt)
 
   // Loose lists get extra space above and below.
   let non-tight-style = it => {
@@ -31,11 +27,6 @@
   show terms.where(tight: false): non-tight-style
 
   let list-block(it) = {
-    // no nested indents
-    set terms(indent: 0em)
-    set enum(indent: 0em)
-    set list(indent: 0em)
-
     set block(breakable: true)
     v(weak: true, LEADING)
     it
