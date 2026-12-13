@@ -35,6 +35,15 @@
           h(1em)
         }}
         it.body
+        if it.level == 2 {
+          show: box.with(width: 1fr)
+          show: align.with(right)
+          line(
+            length: 100% - 0.8em,
+            start: (0%, -0.225em),
+            stroke: (paint: black, cap: "round", thickness: 0.75pt),
+          )
+        }
       },
     )
   }
