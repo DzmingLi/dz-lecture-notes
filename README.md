@@ -6,13 +6,12 @@
 
 ## 创建讲义
 
-在仓库根目录运行下面的命令。
+在仓库根目录用 Nix 构建模板包，再用 Typst 创建讲义。
 
 ```sh
-./scripts/package @local
-typst init @local/dz-lecture-notes:0.1.0 my-notes
-cd my-notes
-typst compile main.typ
+package_path=$(nix build .#typst-package --no-link --print-out-paths)
+typst init --package-path "$package_path" @local/dz-lecture-notes:0.1.0 my-notes
+typst compile --package-path "$package_path" my-notes/main.typ
 ```
 
 在 `main.typ` 里设置 `document.title` 和 `document.author`，用 `=` 开始一章，用 `==` 开始一节。已有文档可以导入 `style` 和 `title-page`，用 `#show: style` 应用版式，用 `#title-page()` 生成封面。`epigraph` 可用于章首题辞。
