@@ -7,7 +7,7 @@
 #let LEADING = 0.5em + 1pt
 
 #let FONTS = (
-  body: ("Noto Serif", "Noto Serif CJK SC"),
-  heading: ("Noto Sans", "Noto Sans CJK SC"),
+  body: ("Libertinus Serif", "Noto Serif CJK SC"),
+  heading: ("Libertinus Sans", "Noto Sans CJK SC"),
   math: "New Computer Modern Math",
 )
