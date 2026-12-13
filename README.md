@@ -1,6 +1,6 @@
 # DZ Lecture Notes
 
-`dz-lecture-notes` 是用于排版中文和英文讲义的 Typst 纸版模板。它提供章首页、带章名和页码的页脚、中文段首缩进，以及公式、图表和脚注样式。
+`dz-lecture-notes` 是用于排版中文和英文讲义的 Typst 纸版模板。它提供章首页、居中的页码、中文段首缩进，以及公式、图表和脚注样式。
 
 ![章首页预览](thumbnail.png)
 
@@ -21,7 +21,7 @@ typst compile main.typ
 
 公式默认无编号。给公式加上 `<formula>` 标签后，可用 `#link(<formula>)[上式]` 创建跳转链接。
 
-正文使用 Libertinus Serif 与 Noto Serif CJK SC，标题和页脚章名使用 Libertinus Sans 与 Noto Sans CJK SC。粗体使用字体自带的字重。数学公式使用 New Computer Modern Math。
+正文使用 Libertinus Serif 与 Noto Serif CJK SC，标题使用 Libertinus Sans 与 Noto Sans CJK SC。粗体使用字体自带的字重。数学公式使用 New Computer Modern Math。
 
 ## 用 Typix 构建
 

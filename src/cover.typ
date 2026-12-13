@@ -39,6 +39,7 @@
   primary: none,
   secondary: none,
 ) = {
+  set page(numbering: none)
   set text(font: FONTS.heading)
   set par(first-line-indent: 0em, hanging-indent: 0em)
 
@@ -66,8 +67,4 @@
       upper(author)
     }
   })
-
-  [#v(0em) <__dz_notes_cover>]
-
-  pagebreak()
 }

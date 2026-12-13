@@ -1,5 +1,5 @@
 #import "content.typ": figure-flow, figure-style, math-style
-#import "layout.typ": heading-style, page-style
+#import "layout.typ": heading-style
 #import "typography.typ": body-style, code-style, link-style
 
 #import "cover.typ": title-page
@@ -18,9 +18,9 @@
   show: heading-style.with(chapters, sections, chapter-outline)
   show: code-style
   show: figure-style
-  show: page-style.with(chapters)
   show: link-style
   show: math-style
+  set page(margin: (bottom: 7%), header: none, numbering: "1")
 
   show heading.where(level: 1): it => {
     counter(footnote).update(0)

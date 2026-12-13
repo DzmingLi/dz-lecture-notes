@@ -99,36 +99,3 @@
 
   body
 }
-
-#let _footer(chapters) = context {
-  let location = here()
-  let physical-page = location.page()
-  let cover = query(<__dz_notes_cover>).first(default: none)
-  if cover != none and cover.location().page() == physical-page {
-    return
-  }
-
-  let upcoming = query(chapters.after(location)).first(default: none)
-  let chapter = if upcoming != none and upcoming.location().page() == physical-page {
-    upcoming
-  } else {
-    query(chapters.before(location)).last(default: none)
-  }
-
-  set text(font: FONTS.body, size: 11pt, weight: "regular")
-  let title = if chapter != none { text(font: FONTS.heading, chapter.body) } else { [] }
-  let number = counter(page).display()
-  let even = calc.even(physical-page)
-  let columns = if even { (auto, 1fr) } else { (1fr, auto) }
-  let cells = if even { (number, title) } else { (title, number) }
-  grid(columns: columns, column-gutter: 1em, align: (left, right), ..cells)
-}
-
-#let page-style(chapters, body) = {
-  set page(
-    margin: (bottom: 7%),
-    header: none,
-    footer: _footer(chapters),
-  )
-  body
-}
