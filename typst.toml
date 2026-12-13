@@ -9,7 +9,7 @@ repository = "https://github.com/DzmingLi/dz-lecture-notes"
 categories = ["book"]
 disciplines = ["computer-science", "mathematics"]
 compiler = "0.13.1"
-exclude = ["doc", "scripts", ".typstignore", "Justfile"]
+exclude = ["doc", "scripts", ".typstignore", "Justfile", "flake.nix", "flake.lock"]
 
 [template]
 path = "template"

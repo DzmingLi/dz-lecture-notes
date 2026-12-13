@@ -12,3 +12,5 @@
 doc
 scripts
 Justfile
+flake.nix
+flake.lock

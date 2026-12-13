@@ -23,6 +23,12 @@ typst compile main.typ
 
 正文使用 Noto Serif 与 Noto Serif CJK SC，标题使用 Noto Sans 与 Noto Sans CJK SC。粗体使用字体自带的字重。数学公式使用 New Computer Modern Math。
 
+## 用 Typix 构建
+
+在仓库根目录执行 `nix build`，示例 PDF 会出现在 `result`。编译器和字体由 `flake.lock` 固定。
+
+其他 flake 可以把本仓库作为输入，将 `inputs.dz-lecture-notes.packages.${system}.typst-package` 指定为 `TYPST_PACKAGE_PATH`，然后在 Typst 中导入 `@local/dz-lecture-notes:0.1.0`。
+
 ## 来源与许可
 
 模板由 [Mousse Notes](https://github.com/dogeystamp/mousse-notes) 的代码演变而来，采用 MIT-0 许可。详见 [LICENSE](LICENSE)。
