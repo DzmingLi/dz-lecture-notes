@@ -13,9 +13,7 @@
     return
   }
 
-  set align(left)
-  set text(font: body-font, size: 10pt, weight: "regular")
-  set par(first-line-indent: 0pt, justify: false)
+  set text(font: body-font, size: 10pt)
   v(1em, weak: true)
   outline(title: none, target: sections, indent: 0pt)
 }
@@ -85,32 +83,6 @@
   body
 }
 
-#let _fit(min: 2em, max: 4em, max-ratio: 100%, body) = layout(size => {
-  let fits(it) = {
-    let measured-size = measure(width: size.width, it)
-    measured-size.height < size.height and measured-size.width < size.width * max-ratio
-  }
-  let measured-size = measure(width: size.width, body)
-
-  let size = max
-  let INCREMENT = 0.1em
-
-  while not fits({
-    set text(size: size)
-    body
-  }) {
-    if size - INCREMENT < min {
-      break
-    }
-    size -= INCREMENT
-  }
-
-  {
-    set text(size: size)
-    body
-  }
-})
-
 /// Title page of the document.
 ///
 /// Title is read directly from the `document.title` metadata.
@@ -131,7 +103,7 @@
   v(5%)
 
   set par(spacing: 1em, leading: 0.25em, justify: false)
-  _fit(upper(context document.title))
+  text(size: 4em, upper(context document.title))
   if subtitle != none {
     text(size: 2em, subtitle)
   }
