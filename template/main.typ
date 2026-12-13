@@ -1,13 +1,15 @@
-#import "@local/dz-lecture-notes:0.1.0": style, title-page
+#import "@local/dz-lecture-notes:0.1.0": style, title-page, chapter-contents
 
 #set document(title: [计算机系统讲义], author: "作者姓名")
 #set text(lang: "zh")
 #set page(paper: "us-letter")
-#show: style.with(chapter-outline: true)
+#show: style
 
 #title-page()
 
 = 信息的表示
+
+#chapter-contents()
 
 == 无符号整数
 

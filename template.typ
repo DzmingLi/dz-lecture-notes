@@ -1,11 +1,17 @@
 #let body-font = ("Libertinus Serif", "Noto Serif CJK SC")
 #let heading-font = ("Libertinus Sans", "Noto Sans CJK SC")
 
-/// A local table of contents for the sections between two chapter headings.
-#let chapter-contents(chapter, chapters, sections) = context {
-  let start = chapter.location()
-  let next = query(chapters.after(start, inclusive: false)).first(default: none)
-  let sections = sections.after(start)
+/// Place after a chapter heading to list its sections in the surrounding body style.
+#let chapter-contents(scope: none) = context {
+  let chapters = selector(heading.where(level: 1))
+  let sections = selector(heading.where(level: 2, outlined: true))
+  if scope != none {
+    chapters = chapters.within(scope)
+    sections = sections.within(scope)
+  }
+  let start = here()
+  let next = query(chapters.after(start)).first(default: none)
+  sections = sections.after(start)
   if next != none {
     sections = sections.before(next.location())
   }
@@ -13,20 +19,11 @@
     return
   }
 
-  set text(font: body-font, size: 10pt)
-  v(1em, weak: true)
-  outline(title: none, target: sections, indent: 0pt)
+  block(above: 1em, below: 2em + 4pt, outline(title: none, target: sections, indent: 0pt))
 }
 
-/// Apply the print template. In a bundle, pass the print document's label as heading-scope.
-#let style(body, chapter-outline: false, heading-scope: none) = {
-  let chapters = selector(heading.where(level: 1))
-  let sections = selector(heading.where(level: 2, outlined: true))
-  if heading-scope != none {
-    chapters = chapters.within(heading-scope)
-    sections = sections.within(heading-scope)
-  }
-
+/// Apply the print template.
+#let style(body) = {
   set page(numbering: "1")
   set text(font: body-font)
   set par(first-line-indent: 0pt, justify: true, spacing: 6pt, leading: 4.5pt)
@@ -60,10 +57,6 @@
         ])
       }
     }))
-    if chapter-outline {
-      chapter-contents(it, chapters, sections)
-    }
-    v(2em + 4pt, weak: true)
   }
 
   show heading.where(level: 2): it => block({
@@ -123,38 +116,4 @@
       upper(author)
     }
   })
-}
-
-/// Epigraphs / inspirational chapter quotes
-
-/// Chapter beginning epigraph / inspirational quote.
-///
-/// - body (content): Quote body
-/// - attribution (content): Author / attribution of the quote
-/// -> content
-#let epigraph(body, attribution: []) = {
-  let attribution-formatted = {
-    set text(size: 0.8em)
-    attribution
-  }
-  let body-formatted = {
-    v(0.5em)
-    set text(size: 0.9em, hyphenate: false, costs: (runt: 1000%))
-    align(left, {
-      show: emph
-      body
-    })
-  }
-
-  align(
-    right,
-    block(
-      width: 18em,
-      quote(
-        block: true,
-        attribution: attribution-formatted,
-        body-formatted,
-      ),
-    ),
-  )
 }

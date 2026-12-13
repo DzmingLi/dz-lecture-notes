@@ -16,9 +16,9 @@ typst init --package-path "$package_path" @local/dz-lecture-notes:0.1.0 my-notes
 typst compile --package-path "$package_path" my-notes/main.typ
 ```
 
-在 `main.typ` 里设置 `document.title` 和 `document.author`，用 `=` 开始一章，用 `==` 开始一节。已有文档可以导入 `style` 和 `title-page`，用 `#show: style` 应用版式，用 `#title-page()` 生成封面。`epigraph` 可用于章首题辞。
+在 `main.typ` 里设置书名 `document.title` 和全书作者 `document.author`，用 `=` 开始一章，用 `==` 开始一节。`#show: style` 应用版式，`#title-page()` 生成封面。
 
-新建的讲义默认在每章开头列出本章的二级标题及页码，点目录条目可跳转。已有文档可用 `#show: style.with(chapter-outline: true)` 开启。没有二级标题的章会跳过目录。
+在需要章内目录的一级标题后写 `#chapter-contents()`。目录沿用此处正文的字体和字号，列出本章的二级标题及页码，点击即可跳转。没有二级标题时不占空间。在 bundle 中可传入 `scope: <print-edition>` 将目录限定在纸版文档内。
 
 公式默认无编号。给公式加上 `<formula>` 标签后，可用 `#link(<formula>)[上式]` 创建跳转链接。
 
