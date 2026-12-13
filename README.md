@@ -22,7 +22,7 @@ typst compile --package-path "$package_path" my-notes/main.typ
 
 公式默认无编号。给公式加上 `<formula>` 标签后，可用 `#link(<formula>)[上式]` 创建跳转链接。
 
-正文使用 Libertinus Serif 与 Noto Serif CJK SC，标题使用 Libertinus Sans 与 Noto Sans CJK SC。粗体使用字体自带的字重。数学公式使用 New Computer Modern Math。
+正文使用 Libertinus Serif 与 Noto Serif CJK SC，标题使用 Libertinus Sans 与 Noto Sans CJK SC。各级标题沿用 Typst 的默认字号。粗体使用字体自带的字重。数学公式使用 New Computer Modern Math。
 
 ## 用 Typix 构建
 
