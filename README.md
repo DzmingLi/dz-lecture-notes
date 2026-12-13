@@ -21,7 +21,7 @@ typst compile main.typ
 
 公式默认无编号。给公式加上 `<formula>` 标签后，可用 `#link(<formula>)[上式]` 创建跳转链接。
 
-正文使用 Libertinus Serif 与 Noto Serif CJK SC，标题和页脚使用 Libertinus Sans 与 Noto Sans CJK SC。一级、二级标题采用深蓝色（`#214e72`）。粗体使用字体自带的字重。数学公式使用 New Computer Modern Math。
+正文使用 Libertinus Serif 与 Noto Serif CJK SC，标题和页脚使用 Libertinus Sans 与 Noto Sans CJK SC。各级标题采用深蓝色（`#214e72`）。粗体使用字体自带的字重。数学公式使用 New Computer Modern Math。
 
 ## 用 Typix 构建
 

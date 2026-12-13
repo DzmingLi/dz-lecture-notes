@@ -25,8 +25,7 @@
 #let heading-style(chapters, sections, chapter-outline, body) = {
   // Match the hierarchy of 11 pt lecture notes, with upright numbering.
   let heading-func = (size, above, below, it) => {
-    set text(size: size)
-    set text(fill: heading-color) if it.level == 2
+    set text(size: size, fill: heading-color)
     set par(first-line-indent: 0pt, justify: false)
     block(
       sticky: true,
