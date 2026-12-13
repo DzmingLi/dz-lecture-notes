@@ -1,4 +1,3 @@
-#import "@preview/cuti:0.4.0": show-cn-fakebold
 #import "content.typ": figure-flow, figure-style, math-style
 #import "layout.typ": heading-style, page-style
 #import "typography.typ": body-style, code-style, link-style
@@ -16,7 +15,6 @@
   }
 
   show: body-style
-  show: show-cn-fakebold
   show: heading-style.with(chapters, sections, chapter-outline)
   show: code-style
   show: figure-style
