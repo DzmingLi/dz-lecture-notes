@@ -115,13 +115,22 @@
     query(chapters.before(location)).last(default: none)
   }
 
-  set text(font: FONTS.body, size: 11pt, weight: "regular")
-  let title = if chapter != none { text(font: FONTS.heading, chapter.body) } else { [] }
+  set text(
+    font: ("Libertinus Sans", "Noto Sans CJK SC"),
+    size: 9pt,
+    weight: "regular",
+    fill: rgb("#465366"),
+  )
+  let title = if chapter != none { chapter.body } else { [] }
   let number = counter(page).display()
   let even = calc.even(physical-page)
   let columns = if even { (auto, 1fr) } else { (1fr, auto) }
   let cells = if even { (number, title) } else { (title, number) }
-  grid(columns: columns, column-gutter: 1em, align: (left, right), ..cells)
+  stack(
+    spacing: 3pt,
+    line(length: 100%, stroke: 0.35pt + rgb("#d7dfe7")),
+    grid(columns: columns, column-gutter: 1em, align: (left, right), ..cells),
+  )
 }
 
 #let page-style(chapters, body) = {

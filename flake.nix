@@ -23,7 +23,7 @@
             src = ./template;
             fontPaths = map (font: "${font}/share/fonts") (with pkgs; [
               noto-fonts noto-fonts-cjk-serif noto-fonts-cjk-sans
-              newcomputermodern dejavu_fonts
+              newcomputermodern libertinus dejavu_fonts
             ]);
             emojiFont = null;
             TYPST_PACKAGE_PATH = typst-package;
