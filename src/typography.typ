@@ -1,6 +1,5 @@
 #let body-font = ("Libertinus Serif", "Noto Serif CJK SC")
 #let heading-font = ("Libertinus Sans", "Noto Sans CJK SC")
-#let LEADING = 0.5em + 1pt
 
 /// Paragraph & body text style
 #let body-style(body) = {
@@ -9,33 +8,8 @@
     first-line-indent: 0pt,
     justify: true,
     spacing: 6pt,
-    leading: 2.6pt,
+    leading: 4.5pt,
   )
-
-  set terms(hanging-indent: 0pt)
-
-  // Loose lists get extra space above and below.
-  let non-tight-style = it => {
-    set par(spacing: LEADING * 2)
-    v(LEADING * 2, weak: true)
-    it
-    v(LEADING * 2, weak: true)
-  }
-
-  show enum.where(tight: false): non-tight-style
-  show list.where(tight: false): non-tight-style
-  show terms.where(tight: false): non-tight-style
-
-  let list-block(it) = {
-    set block(breakable: true)
-    v(weak: true, LEADING)
-    it
-    v(weak: true, LEADING)
-  }
-
-  show list: list-block
-  show enum: list-block
-  show terms: list-block
 
   body
 }

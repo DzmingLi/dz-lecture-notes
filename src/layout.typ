@@ -1,4 +1,4 @@
-#import "typography.typ": body-font, heading-font, LEADING
+#import "typography.typ": body-font, heading-font
 
 /// A local table of contents for the sections between two chapter headings.
 #let chapter-contents(chapter, chapters, sections) = context {
@@ -75,7 +75,7 @@
     if chapter-outline {
       chapter-contents(it, chapters, sections)
     }
-    v(LEADING * 4, weak: true)
+    v(2em + 4pt, weak: true)
   }
 
   // Section
