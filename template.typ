@@ -26,7 +26,7 @@
 #let style(body) = {
   set page(numbering: "1")
   set text(font: body-font)
-  set par(first-line-indent: 0pt, justify: true, spacing: 1em, leading: 4.5pt)
+  set par(justify: true, spacing: 1em, leading: 4.5pt)
 
   show raw: set block(
     fill: rgb("#f7f7f7"),
@@ -90,7 +90,6 @@
 ) = {
   set page(numbering: none)
   set text(font: heading-font)
-  set par(first-line-indent: 0em, hanging-indent: 0em)
 
   v(5%)
 
