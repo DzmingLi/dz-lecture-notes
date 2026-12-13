@@ -1,7 +1,5 @@
 #import "constants.typ": FONTS, LEADING
 
-#let heading-color = rgb("#214e72")
-
 /// A local table of contents for the sections between two chapter headings.
 #let chapter-contents(chapter, chapters, sections) = context {
   let start = chapter.location()
@@ -25,7 +23,7 @@
 #let heading-style(chapters, sections, chapter-outline, body) = {
   // Match the hierarchy of 11 pt lecture notes, with upright numbering.
   let heading-func = (size, above, below, it) => {
-    set text(size: size, fill: heading-color)
+    set text(size: size)
     set par(first-line-indent: 0pt, justify: false)
     block(
       sticky: true,
@@ -60,9 +58,11 @@
     block(
       width: 100%,
       height: auto,
-      text(fill: heading-color, {
-        text(size: 17.28pt, emph(it.body))
-        if it.outlined {
+      {
+        set text(size: 17.28pt)
+        emph(it.body)
+      }
+        + if it.outlined {
           emph[
             #v(0.9em, weak: true)
             #if it.numbering != none and it.outlined {context [
@@ -70,8 +70,7 @@
               #smallcaps[Chapter] #counter(heading).display(it.numbering)
             ]}
           ]
-        }
-      }),
+        },
     )
     if chapter-outline {
       chapter-contents(it, chapters, sections)
