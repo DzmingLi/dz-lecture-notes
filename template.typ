@@ -27,8 +27,8 @@
     sections = sections.within(heading-scope)
   }
 
-  set page(margin: (bottom: 7%), header: none, numbering: "1")
-  set text(font: body-font, top-edge: 0.8em, bottom-edge: -0.2em)
+  set page(numbering: "1")
+  set text(font: body-font)
   set par(first-line-indent: 0pt, justify: true, spacing: 6pt, leading: 4.5pt)
 
   show raw: set block(
@@ -48,7 +48,6 @@
   show heading: set par(justify: false)
 
   show heading.where(level: 1): set heading(supplement: "Chapter")
-  show heading.where(level: 1): set text(top-edge: "cap-height", bottom-edge: "baseline")
   show heading.where(level: 1): it => {
     counter(footnote).update(0)
     pagebreak(weak: true)
