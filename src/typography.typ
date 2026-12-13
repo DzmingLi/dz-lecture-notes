@@ -1,21 +1,24 @@
-#import "constants.typ": FONTS, INDENT, LEADING
+#let body-font = ("Libertinus Serif", "Noto Serif CJK SC")
+#let heading-font = ("Libertinus Sans", "Noto Sans CJK SC")
+#let LEADING = 0.5em + 1pt
 
 /// Paragraph & body text style
 #let body-style(body) = context {
   let chinese = text.lang == "zh"
+  let indent = 1.4em
   let body-leading = 2.6pt
-  set text(font: FONTS.body, top-edge: 0.8em, bottom-edge: -0.2em)
+  set text(font: body-font, top-edge: 0.8em, bottom-edge: -0.2em)
   set par(
-    first-line-indent: (amount: if chinese { 2em } else { INDENT }, all: chinese),
+    first-line-indent: (amount: if chinese { 2em } else { indent }, all: chinese),
     justify: true,
     spacing: body-leading,
     leading: body-leading,
   )
 
   // Lists
-  set terms(hanging-indent: INDENT)
-  set enum(indent: INDENT / 2, numbering: "1.")
-  set list(indent: INDENT)
+  set terms(hanging-indent: indent)
+  set enum(indent: indent / 2, numbering: "1.")
+  set list(indent: indent)
 
   // Loose lists get extra space above and below.
   let non-tight-style = it => {

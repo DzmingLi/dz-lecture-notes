@@ -1,4 +1,4 @@
-#import "constants.typ": FONTS
+#import "typography.typ": heading-font
 
 #let _fit(min: 2em, max: 4em, max-ratio: 100%, body) = layout(size => {
   let fits(it) = {
@@ -40,7 +40,7 @@
   secondary: none,
 ) = {
   set page(numbering: none)
-  set text(font: FONTS.heading)
+  set text(font: heading-font)
   set par(first-line-indent: 0em, hanging-indent: 0em)
 
   v(5%)

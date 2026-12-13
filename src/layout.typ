@@ -1,4 +1,4 @@
-#import "constants.typ": FONTS, LEADING
+#import "typography.typ": body-font, heading-font, LEADING
 
 /// A local table of contents for the sections between two chapter headings.
 #let chapter-contents(chapter, chapters, sections) = context {
@@ -13,7 +13,7 @@
   }
 
   set align(left)
-  set text(font: FONTS.body, size: 10pt, weight: "regular")
+  set text(font: body-font, size: 10pt, weight: "regular")
   set par(first-line-indent: 0pt, justify: false)
   v(1em, weak: true)
   outline(title: none, target: sections, indent: 0pt)
@@ -89,7 +89,7 @@
     // Chapter openings retain the stock text metrics rather than the body grid.
     set text(top-edge: "cap-height", bottom-edge: "baseline") if it.level == 1
     set text(
-      font: FONTS.heading,
+      font: heading-font,
       hyphenate: false,
       weight: "regular",
     )

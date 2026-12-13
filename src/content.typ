@@ -1,9 +1,7 @@
-#import "constants.typ": FONTS
-
 /// Math element style
 #let math-style(body) = {
   show math.equation: it => {
-    set text(font: FONTS.math)
+    set text(font: "New Computer Modern Math")
     it
   }
 
