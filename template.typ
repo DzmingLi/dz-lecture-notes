@@ -26,7 +26,7 @@
 #let style(body) = {
   set page(numbering: "1")
   set text(font: body-font)
-  set par(justify: true, spacing: 1em, leading: 0.75em)
+  set par(justify: true, spacing: 1.5em, leading: 0.75em)
 
   show raw: set block(
     fill: rgb("#f7f7f7"),
