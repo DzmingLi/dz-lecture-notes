@@ -100,7 +100,7 @@
   body
 }
 
-#let _header(chapters) = context {
+#let _footer(chapters) = context {
   let location = here()
   let physical-page = location.page()
   let cover = query(<__dz_notes_cover>).first(default: none)
@@ -121,19 +121,14 @@
   let even = calc.even(physical-page)
   let columns = if even { (auto, 1fr) } else { (1fr, auto) }
   let cells = if even { (number, title) } else { (title, number) }
-  place(bottom, stack(
-    spacing: 2pt,
-    grid(columns: columns, column-gutter: 1em, align: (left, right), ..cells),
-    line(length: 100%, stroke: 0.4pt),
-  ))
+  grid(columns: columns, column-gutter: 1em, align: (left, right), ..cells)
 }
 
 #let page-style(chapters, body) = {
   set page(
     margin: (bottom: 7%),
-    header: _header(chapters),
-    header-ascent: 22pt,
-    footer: none,
+    header: none,
+    footer: _footer(chapters),
   )
   body
 }
