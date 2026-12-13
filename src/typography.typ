@@ -3,22 +3,20 @@
 #let LEADING = 0.5em + 1pt
 
 /// Paragraph & body text style
-#let body-style(body) = context {
-  let chinese = text.lang == "zh"
-  let indent = 1.4em
-  let body-leading = 2.6pt
+#let body-style(body) = {
   set text(font: body-font, top-edge: 0.8em, bottom-edge: -0.2em)
   set par(
-    first-line-indent: (amount: if chinese { 2em } else { indent }, all: chinese),
+    first-line-indent: 0pt,
     justify: true,
-    spacing: body-leading,
-    leading: body-leading,
+    spacing: 6pt,
+    leading: 2.6pt,
   )
 
   // Lists
-  set terms(hanging-indent: indent)
-  set enum(indent: indent / 2, numbering: "1.")
-  set list(indent: indent)
+  let list-indent = 1.4em
+  set terms(hanging-indent: list-indent)
+  set enum(indent: list-indent / 2, numbering: "1.")
+  set list(indent: list-indent)
 
   // Loose lists get extra space above and below.
   let non-tight-style = it => {
