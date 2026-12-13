@@ -1,6 +1,6 @@
 # DZ Lecture Notes
 
-`dz-lecture-notes` 是用于排版中文和英文讲义的 Typst 纸版模板。它提供章首页、居中的页码、中文段首缩进，以及公式、图表和脚注样式。
+`dz-lecture-notes` 是用于排版中文和英文讲义的 Typst 纸版模板。它提供章首页、居中的页码、中文段首缩进，以及公式和脚注样式。图表使用 Typst 的默认样式。
 
 ![章首页预览](thumbnail.png)
 

@@ -1,4 +1,4 @@
-#import "content.typ": figure-flow, figure-style, math-style
+#import "content.typ": math-style
 #import "layout.typ": heading-style
 #import "typography.typ": body-style, code-style
 
@@ -17,7 +17,6 @@
   show: body-style
   show: heading-style.with(chapters, sections, chapter-outline)
   show: code-style
-  show: figure-style
   show: math-style
   set page(margin: (bottom: 7%), header: none, numbering: "1")
 
@@ -26,5 +25,5 @@
     it
   }
 
-  figure-flow(body)
+  body
 }
