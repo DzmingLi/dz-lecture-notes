@@ -61,25 +61,3 @@
   set raw(theme: "grayscale.tmTheme")
   body
 }
-
-/// Hyperlink and internal reference style
-#let link-style(body) = {
-  show link: it => {
-    if type(it.dest) != str {
-      // local link
-      it
-    } else if (it.body == [#it.dest]) {
-      // URL (no custom text)
-      set text(fill: blue)
-      set text(font: "DejaVu Sans Mono", size: 0.8em)
-      box(it)
-    } else {
-      // URL (custom text)
-      set text(fill: blue)
-      show text: underline
-      box(it)
-    }
-  }
-
-  body
-}

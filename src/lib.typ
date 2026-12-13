@@ -1,6 +1,6 @@
 #import "content.typ": figure-flow, figure-style, math-style
 #import "layout.typ": heading-style
-#import "typography.typ": body-style, code-style, link-style
+#import "typography.typ": body-style, code-style
 
 #import "cover.typ": title-page
 #import "epigraph.typ": epigraph
@@ -18,7 +18,6 @@
   show: heading-style.with(chapters, sections, chapter-outline)
   show: code-style
   show: figure-style
-  show: link-style
   show: math-style
   set page(margin: (bottom: 7%), header: none, numbering: "1")
 
