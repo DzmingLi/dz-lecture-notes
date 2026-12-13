@@ -4,6 +4,8 @@
 
 ![章首页预览](thumbnail.png)
 
+模板实现在 [template.typ](template.typ)。
+
 ## 创建讲义
 
 在仓库根目录用 Nix 构建模板包，再用 Typst 创建讲义。
