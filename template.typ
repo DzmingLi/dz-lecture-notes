@@ -33,15 +33,18 @@
     query(chapters.before(location)).last(default: none)
   }
 
-  set text(font: body-font, size: 11pt, weight: "regular")
-  let title = if chapter != none { text(font: heading-font, chapter.body) } else { [] }
-  let number = counter(page).display()
-  let even = calc.even(page-num)
-  let columns = if even { (auto, 1fr) } else { (1fr, auto) }
-  let cells = if even { (number, title) } else { (title, number) }
+  set text(font: heading-font, size: 11pt, weight: "regular")
+  let inner = if calc.even(page-num) { right } else { left }
+  let title = if chapter != none {
+    if chapter.outlined and chapter.numbering != none {
+      numbering(chapter.numbering, ..counter(heading).at(chapter.location()))
+      h(0.6em)
+    }
+    chapter.body
+  }
   place(bottom, stack(
     spacing: 2pt,
-    grid(columns: columns, column-gutter: 1em, align: (left, right), ..cells),
+    align(inner, title),
     line(length: 100%, stroke: 0.4pt),
   ))
 }
@@ -50,7 +53,7 @@
 #let style(body, heading-scope: none) = {
   let chapters = selector(heading.where(level: 1))
   if heading-scope != none { chapters = chapters.within(heading-scope) }
-  set page(numbering: "1", header: running-header(chapters), header-ascent: 22pt, footer: none)
+  set page(numbering: "1", header: running-header(chapters), header-ascent: 22pt)
   set text(font: body-font)
   set par(justify: true, spacing: 1.5em, leading: 0.75em)
   show strong: set text(font: ("Libertinus Serif", "Noto Serif CJK SC"))
