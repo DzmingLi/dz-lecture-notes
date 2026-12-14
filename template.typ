@@ -34,7 +34,7 @@
   }
 
   set text(font: heading-font, size: 11pt, weight: "regular")
-  let inner = if calc.even(page-num) { right } else { left }
+  let even = calc.even(page-num)
   let title = if chapter != none {
     if chapter.outlined and chapter.numbering != none {
       [§ #numbering(chapter.numbering, ..counter(heading).at(chapter.location()))]
@@ -44,7 +44,14 @@
   }
   place(bottom, stack(
     spacing: 2pt,
-    align(inner, title),
+    if chapter == none {
+      align(if even { left } else { right }, document.title)
+    } else if document.title == none or document.title == chapter.body {
+      align(if even { right } else { left }, title)
+    } else {
+      let cells = if even { (document.title, title) } else { (title, document.title) }
+      grid(columns: (1fr, 1fr), column-gutter: 1em, align: (left, right), ..cells)
+    },
     line(length: 100%, stroke: 0.4pt),
   ))
 }
