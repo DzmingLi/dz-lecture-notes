@@ -22,9 +22,35 @@
   block(above: 1em, below: 2em + 4pt, outline(title: none, target: sections, indent: 0pt))
 }
 
-/// Apply the print template.
-#let style(body) = {
-  set page(numbering: "1", header: line(length: 100%, stroke: 0.5pt))
+#let running-header(chapters) = context {
+  let location = here()
+  let page-num = location.page()
+  // The header precedes the chapter heading even on its opening page.
+  let next = query(chapters.after(location)).first(default: none)
+  let chapter = if next != none and next.location().page() == page-num {
+    next
+  } else {
+    query(chapters.before(location)).last(default: none)
+  }
+
+  set text(font: body-font, size: 11pt, weight: "regular")
+  let title = if chapter != none { text(font: heading-font, chapter.body) } else { [] }
+  let number = counter(page).display()
+  let even = calc.even(page-num)
+  let columns = if even { (auto, 1fr) } else { (1fr, auto) }
+  let cells = if even { (number, title) } else { (title, number) }
+  place(bottom, stack(
+    spacing: 2pt,
+    grid(columns: columns, column-gutter: 1em, align: (left, right), ..cells),
+    line(length: 100%, stroke: 0.4pt),
+  ))
+}
+
+/// Apply the print template. In a bundle, heading-scope can select the print document.
+#let style(body, heading-scope: none) = {
+  let chapters = selector(heading.where(level: 1))
+  if heading-scope != none { chapters = chapters.within(heading-scope) }
+  set page(numbering: "1", header: running-header(chapters), header-ascent: 22pt, footer: none)
   set text(font: body-font)
   set par(justify: true, spacing: 1.5em, leading: 0.75em)
   show strong: set text(font: ("Libertinus Serif", "Noto Serif CJK SC"))
