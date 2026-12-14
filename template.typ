@@ -42,7 +42,7 @@
     }
     chapter.body
   }
-  let number = text(font: body-font, counter(page).display())
+  let number = text(font: body-font)[· #counter(page).display() ·]
   let columns = if even { (auto, 1fr) } else { (1fr, auto) }
   let cells = if even { (number, title) } else { (title, number) }
   place(bottom, stack(
