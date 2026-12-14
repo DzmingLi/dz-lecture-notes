@@ -37,7 +37,7 @@
   let inner = if calc.even(page-num) { right } else { left }
   let title = if chapter != none {
     if chapter.outlined and chapter.numbering != none {
-      numbering(chapter.numbering, ..counter(heading).at(chapter.location()))
+      [§ #numbering(chapter.numbering, ..counter(heading).at(chapter.location()))]
       h(0.6em)
     }
     chapter.body
