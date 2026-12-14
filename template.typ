@@ -1,5 +1,5 @@
-#let body-font = ("Libertinus Serif", "Noto Serif CJK SC")
-#let heading-font = ("Libertinus Sans", "Noto Sans CJK SC")
+#let body-font = ("Libertinus Serif", "TRW UDMincho", "Noto Serif CJK SC")
+#let heading-font = ("Libertinus Sans", "TRW UDMincho", "Noto Sans CJK SC")
 
 /// Place after a chapter heading to list its sections in the surrounding body style.
 #let chapter-contents(scope: none) = context {
@@ -24,9 +24,10 @@
 
 /// Apply the print template.
 #let style(body) = {
-  set page(numbering: "1")
+  set page(numbering: "1", header: line(length: 100%, stroke: 0.5pt))
   set text(font: body-font)
   set par(justify: true, spacing: 1.5em, leading: 0.75em)
+  show strong: set text(font: ("Libertinus Serif", "Noto Serif CJK SC"))
 
   show raw: set block(
     fill: rgb("#f7f7f7"),
@@ -88,7 +89,7 @@
   primary: none,
   secondary: none,
 ) = {
-  set page(numbering: none)
+  set page(numbering: none, header: none)
   set text(font: heading-font)
 
   v(5%)

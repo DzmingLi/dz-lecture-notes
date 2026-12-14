@@ -1,6 +1,6 @@
 # DZ Lecture Notes
 
-`dz-lecture-notes` 是用于排版中文和英文讲义的 Typst 纸版模板。它提供章首页、居中的页码，以及公式和脚注样式。正文行间留白为 0.75 em，段间距为 1.5 em（默认字号下为 16.5 pt）。列表和图表采用 Typst 的默认样式。
+`dz-lecture-notes` 是用于排版中文和英文讲义的 Typst 纸版模板。目录和正文页顶部有一条与正文等宽的 0.5 pt 细线，页码位于页脚中央。封面单独排版。正文行间留白为 0.75 em，段间距为 1.5 em（默认字号下为 16.5 pt）。列表和图表采用 Typst 的默认样式。
 
 ![章首页预览](thumbnail.png)
 
@@ -12,8 +12,9 @@
 
 ```sh
 package_path=$(nix build .#typst-package --no-link --print-out-paths)
+mincho=$(nix build .#trw-ud-mincho --no-link --print-out-paths)
 typst init --package-path "$package_path" @local/dz-lecture-notes:0.1.0 my-notes
-typst compile --package-path "$package_path" my-notes/main.typ
+typst compile --package-path "$package_path" --font-path "$mincho/share/fonts" my-notes/main.typ
 ```
 
 在 `main.typ` 里设置书名 `document.title` 和全书作者 `document.author`，用 `=` 开始一章，用 `==` 开始一节。`#show: style` 应用版式，`#title-page()` 生成封面。
@@ -22,13 +23,13 @@ typst compile --package-path "$package_path" my-notes/main.typ
 
 公式默认无编号。给公式加上 `<formula>` 标签后，可用 `#link(<formula>)[上式]` 创建跳转链接。
 
-正文使用 Libertinus Serif 与 Noto Serif CJK SC，标题使用 Libertinus Sans 与 Noto Sans CJK SC。各级标题沿用 Typst 的默认字号。粗体使用字体自带的字重。数学公式使用 New Computer Modern Math。
+中文正文和标题使用 TRW UDMincho，中文粗体使用 Noto Serif CJK SC 的粗字重。西文正文使用 Libertinus Serif，标题使用 Libertinus Sans。各级标题沿用 Typst 的默认字号。数学公式使用 New Computer Modern Math。
 
 ## 用 Typix 构建
 
 在仓库根目录执行 `nix build`，示例 PDF 会出现在 `result`。编译器和字体由 `flake.lock` 固定。
 
-其他 flake 可以把本仓库作为输入，将 `inputs.dz-lecture-notes.packages.${system}.typst-package` 指定为 `TYPST_PACKAGE_PATH`，然后在 Typst 中导入 `@local/dz-lecture-notes:0.1.0`。
+其他 flake 可以把本仓库作为输入，将 `inputs.dz-lecture-notes.packages.${system}.typst-package` 指定为 `TYPST_PACKAGE_PATH`，将 `trw-ud-mincho` 输出的 `share/fonts` 加入 Typix 的 `fontPaths`，然后在 Typst 中导入 `@local/dz-lecture-notes:0.1.0`。
 
 ## 来源与许可
 

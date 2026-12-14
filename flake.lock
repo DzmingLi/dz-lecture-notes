@@ -1,5 +1,22 @@
 {
   "nodes": {
+    "font-sources": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792752883,
+        "narHash": "sha256-P8fCsjQsPcX8myxBP/Pt5Cuta/c4YMSZhiuH16JzOt0=",
+        "owner": "DzmingLi",
+        "repo": "nur-packages",
+        "rev": "7250a05c31a382f55ca2139f4e4ab9ef3b332102",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DzmingLi",
+        "repo": "nur-packages",
+        "rev": "7250a05c31a382f55ca2139f4e4ab9ef3b332102",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1792116957,
@@ -18,6 +35,7 @@
     },
     "root": {
       "inputs": {
+        "font-sources": "font-sources",
         "nixpkgs": "nixpkgs",
         "typix": "typix"
       }
