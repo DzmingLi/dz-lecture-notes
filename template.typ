@@ -42,16 +42,12 @@
     }
     chapter.body
   }
+  let number = text(font: body-font, counter(page).display())
+  let columns = if even { (auto, 1fr) } else { (1fr, auto) }
+  let cells = if even { (number, title) } else { (title, number) }
   place(bottom, stack(
     spacing: 2pt,
-    if chapter == none {
-      align(if even { left } else { right }, document.title)
-    } else if document.title == none or document.title == chapter.body {
-      align(if even { right } else { left }, title)
-    } else {
-      let cells = if even { (document.title, title) } else { (title, document.title) }
-      grid(columns: (1fr, 1fr), column-gutter: 1em, align: (left, right), ..cells)
-    },
+    grid(columns: columns, column-gutter: 1em, align: (left, right), ..cells),
     line(length: 100%, stroke: 0.4pt),
   ))
 }
@@ -60,7 +56,7 @@
 #let style(body, heading-scope: none) = {
   let chapters = selector(heading.where(level: 1))
   if heading-scope != none { chapters = chapters.within(heading-scope) }
-  set page(numbering: "1", header: running-header(chapters), header-ascent: 22pt)
+  set page(numbering: "1", header: running-header(chapters), header-ascent: 22pt, footer: none)
   set text(font: body-font)
   set par(justify: true, spacing: 1.5em, leading: 0.75em)
   show strong: set text(font: ("Libertinus Serif", "Noto Serif CJK SC"))
